@@ -1,0 +1,45 @@
+# VPS CONFIGURATION FOR MAX-BANDWIDTH L7 DEVOTION
+# OS: Ubuntu 22.04 LTS (Recommended)
+
+# 1. Update system limits to handle massive connection pools
+# Edit /etc/security/limits.conf
+# * soft nofile 1000000
+# * hard nofile 1000000
+# * soft nproc 1000000
+# * hard nproc 1000000
+
+# 2. Kernel optimizations (sysctl.conf)
+# Add these to /etc/sysctl.conf then run 'sysctl -p'
+# Maximize TCP port range
+net.ipv4.ip_local_port_range = 1024 65535
+
+# Fast TCP recycling and reuse
+net.ipv4.tcp_tw_reuse = 1
+net.ipv4.tcp_fin_timeout = 15
+
+# Increase max backlog for high-concurrency connections
+net.core.netdev_max_backlog = 65535
+net.core.somaxconn = 65535
+
+# Increase memory limits for network buffers
+net.core.rmem_max = 16777216
+net.core.wmem_max = 16777216
+net.ipv4.tcp_rmem = 4096 87380 16777216
+net.ipv4.tcp_wmem = 4096 65536 16777216
+
+# Disable TCP slow start after idle
+net.ipv4.tcp_slow_start_after_idle = 0
+
+# 3. Increase system-wide file descriptor limit
+fs.file-max = 2097152
+
+# 4. Networking stack tweaks
+net.ipv4.tcp_max_syn_backlog = 8192
+net.ipv4.tcp_max_tw_buckets = 2000000
+net.ipv4.tcp_timestamps = 1
+
+# VPS Specs (Minimum Recommendation for single-node disruption):
+# CPU: 4+ vCPUs (High Frequency)
+# RAM: 8GB+ DDR4/DDR5
+# Port: 1Gbps+ Unmetered Bandwidth
+# Location: Offshore / DMCA Ignored (e.g., Russia, Moldova, Romania)
